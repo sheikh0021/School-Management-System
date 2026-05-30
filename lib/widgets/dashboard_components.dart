@@ -325,7 +325,12 @@ class PageDots extends StatelessWidget {
 }
 
 class DashboardBottomNav extends StatelessWidget {
-  const DashboardBottomNav({super.key});
+  final VoidCallback? onMessagesTap;
+
+  const DashboardBottomNav({
+    super.key,
+    this.onMessagesTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -346,16 +351,17 @@ class DashboardBottomNav extends StatelessWidget {
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
-        children: const [
-          _NavItem(icon: Icons.account_circle_outlined, label: 'Profile'),
-          _NavItem(icon: Icons.school_outlined, label: 'Academics'),
-          _HomeNavItem(),
+        children: [
+          const _NavItem(icon: Icons.account_circle_outlined, label: 'Profile'),
+          const _NavItem(icon: Icons.school_outlined, label: 'Academics'),
+          const _HomeNavItem(),
           _NavItem(
             icon: Icons.chat_bubble_outline_rounded,
             label: 'Messages',
             badge: 2,
+            onTap: onMessagesTap,
           ),
-          _NavItem(icon: Icons.description_outlined, label: 'Reports'),
+          const _NavItem(icon: Icons.description_outlined, label: 'Reports'),
         ],
       ),
     );
@@ -806,54 +812,60 @@ class _NavItem extends StatelessWidget {
   final IconData icon;
   final String label;
   final int? badge;
+  final VoidCallback? onTap;
 
   const _NavItem({
     required this.icon,
     required this.label,
     this.badge,
+    this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: 62,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Stack(
-            clipBehavior: Clip.none,
-            children: [
-              Icon(icon, color: DashboardColors.textMuted, size: 28),
-              if (badge != null)
-                Positioned(
-                  right: -10,
-                  top: -10,
-                  child: CircleAvatar(
-                    radius: 12,
-                    backgroundColor: Color(0xFFFF4D67),
-                    child: Text(
-                      '$badge',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 11,
-                        fontWeight: FontWeight.w900,
+    return InkWell(
+      borderRadius: BorderRadius.circular(18),
+      onTap: onTap,
+      child: SizedBox(
+        width: 62,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Icon(icon, color: DashboardColors.textMuted, size: 28),
+                if (badge != null)
+                  Positioned(
+                    right: -10,
+                    top: -10,
+                    child: CircleAvatar(
+                      radius: 12,
+                      backgroundColor: const Color(0xFFFF4D67),
+                      child: Text(
+                        '$badge',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w900,
+                        ),
                       ),
                     ),
                   ),
-                ),
-            ],
-          ),
-          const SizedBox(height: 6),
-          Text(
-            label,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: DashboardColors.textMuted,
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
+              ],
             ),
-          ),
-        ],
+            const SizedBox(height: 6),
+            Text(
+              label,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                color: DashboardColors.textMuted,
+                fontSize: 12,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

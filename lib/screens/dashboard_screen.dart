@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_management_system/screens/messages_screen.dart';
 
 import '../models/dashboard_models.dart';
 import '../widgets/dashboard_components.dart';
@@ -128,12 +129,21 @@ class DashboardScreen extends StatelessWidget {
               ),
             ],
           ),
-          const Positioned(
-            left: 0,
-            right: 0,
-            bottom: 0,
-            child: DashboardBottomNav(),
-          ),
+          Positioned(
+  left: 0,
+  right: 0,
+  bottom: 0,
+  child: DashboardBottomNav(
+    onMessagesTap: () {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => const MessagesScreen(),
+        ),
+      );
+    },
+  ),
+),
         ],
       ),
     );
