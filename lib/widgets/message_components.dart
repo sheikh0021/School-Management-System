@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_management_system/core/app_assets.dart';
 
 import '../models/message_models.dart';
 import 'dashboard_components.dart';
@@ -40,7 +41,7 @@ class MessagesHeader extends StatelessWidget {
             right: 10,
             top: 116,
             child: Image.asset(
-              'assets/images/message_icon.png',
+              'assets/images/new_message.png',
               width: 150,
               fit: BoxFit.contain,
             ),
@@ -271,34 +272,42 @@ class ComposeMessageButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 78,
-      height: 78,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            DashboardColors.purple,
-            DashboardColors.blue,
-          ],
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: DashboardColors.purple.withValues(alpha: 0.35),
-            blurRadius: 24,
-            offset: const Offset(0, 12),
+    return Material(
+      color: Colors.transparent,
+      shape: const CircleBorder(),
+      child: InkWell(
+        customBorder: const CircleBorder(),
+        onTap: () {},
+        child: Ink(
+          width: 82,
+          height: 82,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            gradient: const LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [
+                DashboardColors.purple,
+                DashboardColors.blue,
+              ],
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: DashboardColors.purple.withValues(alpha: 0.38),
+                blurRadius: 26,
+                offset: const Offset(0, 12),
+              ),
+            ],
           ),
-        ],
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(21),
-        child: Image.asset(
-          'assets/images/pencil.png',
-          fit: BoxFit.contain,
+          child: const Center(
+          child: Icon(
+            Icons.edit_rounded,
+            color: Colors.white,
+            size: 38,
+          ),
+          ),
         ),
-      ),
+      )
     );
   }
 }
