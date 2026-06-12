@@ -314,10 +314,12 @@ class ComposeMessageButton extends StatelessWidget {
 
 class MessagesBottomNav extends StatelessWidget {
   final VoidCallback onHomeTap;
+  final VoidCallback? onProfileTap;
 
   const MessagesBottomNav({
     super.key,
     required this.onHomeTap,
+    this.onProfileTap,
   });
 
   @override
@@ -340,9 +342,10 @@ class MessagesBottomNav extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
-          const _MessageNavItem(
+          _MessageNavItem(
             icon: Icons.account_circle_outlined,
             label: 'Profile',
+            onTap: onProfileTap,
           ),
           const _MessageNavItem(
             icon: Icons.school_outlined,
@@ -551,57 +554,64 @@ class _MessageNavItem extends StatelessWidget {
   final String label;
   final int? badge;
   final bool isSelected;
+  final VoidCallback? onTap;
 
   const _MessageNavItem({
     required this.icon,
     required this.label,
     this.badge,
     this.isSelected = false,
+    this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    final color = isSelected ? DashboardColors.purple : DashboardColors.textMuted;
+    final color =
+        isSelected ? DashboardColors.purple : DashboardColors.textMuted;
 
-    return SizedBox(
-      width: 62,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Stack(
-            clipBehavior: Clip.none,
-            children: [
-              Icon(icon, color: color, size: 29),
-              if (badge != null)
-                Positioned(
-                  right: -10,
-                  top: -10,
-                  child: CircleAvatar(
-                    radius: 12,
-                    backgroundColor: const Color(0xFFFF4D67),
-                    child: Text(
-                      '$badge',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 11,
-                        fontWeight: FontWeight.w900,
+    return InkWell(
+      borderRadius: BorderRadius.circular(18),
+      onTap: onTap,
+      child: SizedBox(
+        width: 62,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Icon(icon, color: color, size: 28),
+                if (badge != null)
+                  Positioned(
+                    right: -10,
+                    top: -10,
+                    child: CircleAvatar(
+                      radius: 12,
+                      backgroundColor: const Color(0xFFFF4D67),
+                      child: Text(
+                        '$badge',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w900,
+                        ),
                       ),
                     ),
                   ),
-                ),
-            ],
-          ),
-          const SizedBox(height: 6),
-          Text(
-            label,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: color,
-              fontSize: 12,
-              fontWeight: FontWeight.w800,
+              ],
             ),
-          ),
-        ],
+            const SizedBox(height: 6),
+            Text(
+              label,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: color,
+                fontSize: 12,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

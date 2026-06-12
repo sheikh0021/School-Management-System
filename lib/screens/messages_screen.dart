@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_management_system/screens/profile_screen.dart';
 
 import '../models/message_models.dart';
 import '../widgets/dashboard_components.dart';
@@ -145,6 +146,14 @@ class _MessagesScreenState extends State<MessagesScreen> {
             bottom: 0,
             child: MessagesBottomNav(
               onHomeTap: () => Navigator.pop(context),
+              onProfileTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const ProfileScreen(),
+                  ),
+                );
+              },
             ),
           ),
         ],

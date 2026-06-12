@@ -286,6 +286,7 @@ class DashboardActionCards extends StatelessWidget {
         }
 
         return Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             for (var i = 0; i < cards.length; i++) ...[
               Expanded(child: _ActionCard(card: cards[i])),
@@ -325,10 +326,12 @@ class PageDots extends StatelessWidget {
 }
 
 class DashboardBottomNav extends StatelessWidget {
+  final VoidCallback? onProfileTap;
   final VoidCallback? onMessagesTap;
 
   const DashboardBottomNav({
     super.key,
+    this.onProfileTap,
     this.onMessagesTap,
   });
 
@@ -352,7 +355,11 @@ class DashboardBottomNav extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
-          const _NavItem(icon: Icons.account_circle_outlined, label: 'Profile'),
+          _NavItem(
+            icon: Icons.account_circle_outlined,
+            label: 'Profile',
+            onTap: onProfileTap,
+          ),
           const _NavItem(icon: Icons.school_outlined, label: 'Academics'),
           const _HomeNavItem(),
           _NavItem(
@@ -691,7 +698,7 @@ class _ActionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 188,
+      constraints: const BoxConstraints(minHeight: 188),
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(28),
@@ -721,55 +728,66 @@ class _ActionCard extends StatelessWidget {
           ),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                card.title,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 20,
-                  fontWeight: FontWeight.w900,
-                ),
-              ),
-              const SizedBox(height: 16),
-              Text(
-                card.subtitle,
-                style: const TextStyle(
-                  color: Colors.white70,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                card.body,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 17,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-              const Spacer(),
-              Row(
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  CircleAvatar(
-                    backgroundColor: Colors.white.withValues(alpha: 0.2),
-                    child: const Icon(
-                      Icons.chevron_right_rounded,
+                  Text(
+                    card.title,
+                    style: const TextStyle(
                       color: Colors.white,
+                      fontSize: 20,
+                      fontWeight: FontWeight.w900,
                     ),
                   ),
-                  if (card.score.isNotEmpty) ...[
-                    const SizedBox(width: 14),
-                    Text(
-                      card.score,
-                      style: const TextStyle(
+                  const SizedBox(height: 16),
+                  Text(
+                    card.subtitle,
+                    style: const TextStyle(
+                      color: Colors.white70,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    card.body,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 17,
+                      fontWeight: FontWeight.w800,
+                      height: 1.25,
+                    ),
+                  ),
+                ],
+              ),
+              Padding(
+                padding: const EdgeInsets.only(top: 16),
+                child: Row(
+                  children: [
+                    CircleAvatar(
+                      backgroundColor: Colors.white.withValues(alpha: 0.2),
+                      child: const Icon(
+                        Icons.chevron_right_rounded,
                         color: Colors.white,
-                        fontSize: 26,
-                        fontWeight: FontWeight.w900,
                       ),
                     ),
+                    if (card.score.isNotEmpty) ...[
+                      const SizedBox(width: 14),
+                      Text(
+                        card.score,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 26,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                    ],
                   ],
-                ],
+                ),
               ),
             ],
           ),
