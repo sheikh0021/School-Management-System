@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:school_management_system/screens/messages_screen.dart';
 import 'package:school_management_system/screens/profile_screen.dart';
+import 'package:school_management_system/screens/reports_screen.dart';
 
 import '../models/dashboard_models.dart';
 import '../widgets/dashboard_components.dart';
@@ -8,10 +9,7 @@ import '../widgets/dashboard_components.dart';
 class DashboardScreen extends StatelessWidget {
   final String userName;
 
-  const DashboardScreen({
-    super.key,
-    required this.userName,
-  });
+  const DashboardScreen({super.key, required this.userName});
 
   @override
   Widget build(BuildContext context) {
@@ -80,11 +78,7 @@ class DashboardScreen extends StatelessWidget {
         body: 'Mathematics\nWorksheet 12',
         score: '',
         icon: Icons.edit_note_rounded,
-        gradient: [
-          Color(0xFF1A164A),
-          Color(0xFF3B237E),
-          Color(0xFF7A3BFF),
-        ],
+        gradient: [Color(0xFF1A164A), Color(0xFF3B237E), Color(0xFF7A3BFF)],
       ),
       DashboardActionCard(
         title: '📊 Recent Test',
@@ -92,11 +86,7 @@ class DashboardScreen extends StatelessWidget {
         body: 'Science Unit Test',
         score: '90/100',
         icon: Icons.emoji_events_rounded,
-        gradient: [
-          Color(0xFF0D47A1),
-          Color(0xFF126BFF),
-          Color(0xFF00A6FF),
-        ],
+        gradient: [Color(0xFF0D47A1), Color(0xFF126BFF), Color(0xFF00A6FF)],
       ),
     ];
 
@@ -148,6 +138,14 @@ class DashboardScreen extends StatelessWidget {
                   context,
                   MaterialPageRoute(
                     builder: (context) => const MessagesScreen(),
+                  ),
+                );
+              },
+              onReportsTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const ReportsScreen(),
                   ),
                 );
               },

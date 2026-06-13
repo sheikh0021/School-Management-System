@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:school_management_system/core/app_assets.dart';
+
 
 import '../models/message_models.dart';
 import 'dashboard_components.dart';
@@ -28,11 +28,7 @@ class MessagesHeader extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [
-            Color(0xFF7B32FF),
-            Color(0xFF3157FF),
-            Color(0xFF1F91FF),
-          ],
+          colors: [Color(0xFF7B32FF), Color(0xFF3157FF), Color(0xFF1F91FF)],
         ),
       ),
       child: Stack(
@@ -78,10 +74,7 @@ class MessagesHeader extends StatelessWidget {
                       ],
                     ),
                   ),
-                  _CircleHeaderButton(
-                    icon: Icons.search_rounded,
-                    onTap: () {},
-                  ),
+                  _CircleHeaderButton(icon: Icons.search_rounded, onTap: () {}),
                   const SizedBox(width: 14),
                   _CircleHeaderButton(
                     icon: Icons.filter_list_rounded,
@@ -123,9 +116,7 @@ class MessageFilterBar extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white.withValues(alpha: 0.18),
         borderRadius: BorderRadius.circular(28),
-        border: Border.all(
-          color: Colors.white.withValues(alpha: 0.14),
-        ),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.14)),
       ),
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
@@ -142,9 +133,7 @@ class MessageFilterBar extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 20),
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: isSelected
-                    ? DashboardColors.purple
-                    : Colors.transparent,
+                color: isSelected ? DashboardColors.purple : Colors.transparent,
                 borderRadius: BorderRadius.circular(22),
               ),
               child: Text(
@@ -166,10 +155,7 @@ class MessageFilterBar extends StatelessWidget {
 class MessageCard extends StatelessWidget {
   final SchoolMessage message;
 
-  const MessageCard({
-    super.key,
-    required this.message,
-  });
+  const MessageCard({super.key, required this.message});
 
   @override
   Widget build(BuildContext context) {
@@ -286,10 +272,7 @@ class ComposeMessageButton extends StatelessWidget {
             gradient: const LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [
-                DashboardColors.purple,
-                DashboardColors.blue,
-              ],
+              colors: [DashboardColors.purple, DashboardColors.blue],
             ),
             boxShadow: [
               BoxShadow(
@@ -300,14 +283,10 @@ class ComposeMessageButton extends StatelessWidget {
             ],
           ),
           child: const Center(
-          child: Icon(
-            Icons.edit_rounded,
-            color: Colors.white,
-            size: 38,
-          ),
+            child: Icon(Icons.edit_rounded, color: Colors.white, size: 38),
           ),
         ),
-      )
+      ),
     );
   }
 }
@@ -315,11 +294,13 @@ class ComposeMessageButton extends StatelessWidget {
 class MessagesBottomNav extends StatelessWidget {
   final VoidCallback onHomeTap;
   final VoidCallback? onProfileTap;
+  final VoidCallback? onReportsTap;
 
   const MessagesBottomNav({
     super.key,
     required this.onHomeTap,
     this.onProfileTap,
+    this.onReportsTap,
   });
 
   @override
@@ -358,9 +339,10 @@ class MessagesBottomNav extends StatelessWidget {
             badge: 3,
             isSelected: true,
           ),
-          const _MessageNavItem(
+           _MessageNavItem(
             icon: Icons.description_outlined,
             label: 'Reports',
+            onTap: onReportsTap,
           ),
         ],
       ),
@@ -402,10 +384,7 @@ class _CircleHeaderButton extends StatelessWidget {
   final IconData icon;
   final VoidCallback onTap;
 
-  const _CircleHeaderButton({
-    required this.icon,
-    required this.onTap,
-  });
+  const _CircleHeaderButton({required this.icon, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -474,11 +453,7 @@ class _MessageAvatar extends StatelessWidget {
               ),
             ],
           ),
-          child: Icon(
-            message.fallbackIcon,
-            color: Colors.white,
-            size: 38,
-          ),
+          child: Icon(message.fallbackIcon, color: Colors.white, size: 38),
         ),
         if (message.showOnlineDot)
           Positioned(
@@ -503,10 +478,7 @@ class _MessageBadge extends StatelessWidget {
   final String label;
   final Color color;
 
-  const _MessageBadge({
-    required this.label,
-    required this.color,
-  });
+  const _MessageBadge({required this.label, required this.color});
 
   @override
   Widget build(BuildContext context) {
@@ -566,8 +538,9 @@ class _MessageNavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color =
-        isSelected ? DashboardColors.purple : DashboardColors.textMuted;
+    final color = isSelected
+        ? DashboardColors.purple
+        : DashboardColors.textMuted;
 
     return InkWell(
       borderRadius: BorderRadius.circular(18),
@@ -637,10 +610,7 @@ class _HomeButton extends StatelessWidget {
             gradient: const LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [
-                DashboardColors.blue,
-                DashboardColors.purple,
-              ],
+              colors: [DashboardColors.blue, DashboardColors.purple],
             ),
             boxShadow: [
               BoxShadow(
@@ -650,11 +620,7 @@ class _HomeButton extends StatelessWidget {
               ),
             ],
           ),
-          child: const Icon(
-            Icons.home_rounded,
-            color: Colors.white,
-            size: 34,
-          ),
+          child: const Icon(Icons.home_rounded, color: Colors.white, size: 34),
         ),
       ),
     );

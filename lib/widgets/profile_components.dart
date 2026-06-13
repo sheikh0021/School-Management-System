@@ -7,11 +7,7 @@ class ProfileHeader extends StatelessWidget {
   final VoidCallback onBackTap;
   final VoidCallback? onEditTap;
 
-  const ProfileHeader({
-    super.key,
-    required this.onBackTap,
-    this.onEditTap,
-  });
+  const ProfileHeader({super.key, required this.onBackTap, this.onEditTap});
 
   @override
   Widget build(BuildContext context) {
@@ -25,20 +21,12 @@ class ProfileHeader extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [
-            Color(0xFF7B32FF),
-            Color(0xFF3157FF),
-            Color(0xFF1F91FF),
-          ],
+          colors: [Color(0xFF7B32FF), Color(0xFF3157FF), Color(0xFF1F91FF)],
         ),
       ),
       child: Stack(
         children: [
-          const Positioned(
-            right: -54,
-            top: -70,
-            child: _HeaderGlow(size: 220),
-          ),
+          const Positioned(right: -54, top: -70, child: _HeaderGlow(size: 220)),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -92,10 +80,7 @@ class ProfileHeader extends StatelessWidget {
 class ProfileSummaryCard extends StatelessWidget {
   final ProfileInfo profile;
 
-  const ProfileSummaryCard({
-    super.key,
-    required this.profile,
-  });
+  const ProfileSummaryCard({super.key, required this.profile});
 
   @override
   Widget build(BuildContext context) {
@@ -164,10 +149,7 @@ class ProfileSummaryCard extends StatelessWidget {
 class ProfileStatGrid extends StatelessWidget {
   final List<ProfileStat> stats;
 
-  const ProfileStatGrid({
-    super.key,
-    required this.stats,
-  });
+  const ProfileStatGrid({super.key, required this.stats});
 
   @override
   Widget build(BuildContext context) {
@@ -239,10 +221,7 @@ class ProfileDetailCard extends StatelessWidget {
 class ProfileActionList extends StatelessWidget {
   final List<ProfileAction> actions;
 
-  const ProfileActionList({
-    super.key,
-    required this.actions,
-  });
+  const ProfileActionList({super.key, required this.actions});
 
   @override
   Widget build(BuildContext context) {
@@ -281,11 +260,13 @@ class ProfileActionList extends StatelessWidget {
 class ProfileBottomNav extends StatelessWidget {
   final VoidCallback onHomeTap;
   final VoidCallback onMessagesTap;
+  final VoidCallback? onReportsTap;
 
   const ProfileBottomNav({
     super.key,
     required this.onHomeTap,
     required this.onMessagesTap,
+    this.onReportsTap,
   });
 
   @override
@@ -324,9 +305,10 @@ class ProfileBottomNav extends StatelessWidget {
             badge: 2,
             onTap: onMessagesTap,
           ),
-          const _ProfileNavItem(
+           _ProfileNavItem(
             icon: Icons.description_outlined,
             label: 'Reports',
+            onTap: onReportsTap,
           ),
         ],
       ),
@@ -385,10 +367,7 @@ class _CircleHeaderButton extends StatelessWidget {
   final IconData icon;
   final VoidCallback onTap;
 
-  const _CircleHeaderButton({
-    required this.icon,
-    required this.onTap,
-  });
+  const _CircleHeaderButton({required this.icon, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -701,8 +680,9 @@ class _ProfileNavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color =
-        isSelected ? DashboardColors.purple : DashboardColors.textMuted;
+    final color = isSelected
+        ? DashboardColors.purple
+        : DashboardColors.textMuted;
 
     return InkWell(
       borderRadius: BorderRadius.circular(18),
@@ -772,10 +752,7 @@ class _HomeButton extends StatelessWidget {
             gradient: const LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [
-                DashboardColors.blue,
-                DashboardColors.purple,
-              ],
+              colors: [DashboardColors.blue, DashboardColors.purple],
             ),
             boxShadow: [
               BoxShadow(
@@ -785,11 +762,7 @@ class _HomeButton extends StatelessWidget {
               ),
             ],
           ),
-          child: const Icon(
-            Icons.home_rounded,
-            color: Colors.white,
-            size: 34,
-          ),
+          child: const Icon(Icons.home_rounded, color: Colors.white, size: 34),
         ),
       ),
     );
