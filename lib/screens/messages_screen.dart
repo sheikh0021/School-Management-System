@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:school_management_system/screens/profile_screen.dart';
+import 'package:school_management_system/screens/reports_screen.dart';
 
 import '../models/message_models.dart';
 import '../widgets/dashboard_components.dart';
@@ -26,7 +27,8 @@ class _MessagesScreenState extends State<MessagesScreen> {
   static const _messages = [
     SchoolMessage(
       title: 'School Announcement',
-      preview: 'Annual Sports Day will be held on 25th May 2025. All students are requested to...',
+      preview:
+          'Annual Sports Day will be held on 25th May 2025. All students are requested to...',
       timeLabel: '09:30 AM',
       badgeLabel: 'Official',
       category: MessageCategory.school,
@@ -49,7 +51,8 @@ class _MessagesScreenState extends State<MessagesScreen> {
     ),
     SchoolMessage(
       title: 'Mr. Rajesh Verma',
-      preview: 'Great job in the mathematics test! Keep it up and maintain your progress.',
+      preview:
+          'Great job in the mathematics test! Keep it up and maintain your progress.',
       timeLabel: 'Yesterday',
       badgeLabel: 'Teacher',
       category: MessageCategory.teachers,
@@ -68,7 +71,8 @@ class _MessagesScreenState extends State<MessagesScreen> {
     ),
     SchoolMessage(
       title: 'Fee Department',
-      preview: 'Your May month fees is due. Please make the payment before the due date.',
+      preview:
+          'Your May month fees is due. Please make the payment before the due date.',
       timeLabel: 'May 10',
       badgeLabel: 'Official',
       category: MessageCategory.school,
@@ -79,7 +83,8 @@ class _MessagesScreenState extends State<MessagesScreen> {
     ),
     SchoolMessage(
       title: 'Achievements',
-      preview: 'Congratulations! You have been ranked among the top 10 students this month.',
+      preview:
+          'Congratulations! You have been ranked among the top 10 students this month.',
       timeLabel: 'May 09',
       badgeLabel: 'Official',
       category: MessageCategory.school,
@@ -151,6 +156,14 @@ class _MessagesScreenState extends State<MessagesScreen> {
                   context,
                   MaterialPageRoute(
                     builder: (context) => const ProfileScreen(),
+                  ),
+                );
+              },
+              onReportsTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const ReportsScreen(),
                   ),
                 );
               },

@@ -15,10 +15,7 @@ class DashboardColors {
 class DashboardHeroHeader extends StatelessWidget {
   final StudentProfile profile;
 
-  const DashboardHeroHeader({
-    super.key,
-    required this.profile,
-  });
+  const DashboardHeroHeader({super.key, required this.profile});
 
   @override
   Widget build(BuildContext context) {
@@ -32,20 +29,12 @@ class DashboardHeroHeader extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [
-            Color(0xFF7B32FF),
-            Color(0xFF3157FF),
-            Color(0xFF1F91FF),
-          ],
+          colors: [Color(0xFF7B32FF), Color(0xFF3157FF), Color(0xFF1F91FF)],
         ),
       ),
       child: Stack(
         children: [
-          const Positioned(
-            right: -48,
-            top: -70,
-            child: _HeaderGlow(size: 220),
-          ),
+          const Positioned(right: -48, top: -70, child: _HeaderGlow(size: 220)),
           Column(
             children: [
               Row(
@@ -123,11 +112,7 @@ class MotivationBanner extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(24),
         gradient: const LinearGradient(
-          colors: [
-            Color(0xFF7B32FF),
-            Color(0xFF4A6BFF),
-            Color(0xFF8C65FF),
-          ],
+          colors: [Color(0xFF7B32FF), Color(0xFF4A6BFF), Color(0xFF8C65FF)],
         ),
         boxShadow: [
           BoxShadow(
@@ -175,10 +160,7 @@ class MotivationBanner extends StatelessWidget {
 class StatSummaryGrid extends StatelessWidget {
   final List<DashboardStats> stats;
 
-  const StatSummaryGrid({
-    super.key,
-    required this.stats,
-  });
+  const StatSummaryGrid({super.key, required this.stats});
 
   @override
   Widget build(BuildContext context) {
@@ -207,10 +189,7 @@ class StatSummaryGrid extends StatelessWidget {
 class UpcomingScheduleCard extends StatelessWidget {
   final List<ScheduleItem> items;
 
-  const UpcomingScheduleCard({
-    super.key,
-    required this.items,
-  });
+  const UpcomingScheduleCard({super.key, required this.items});
 
   @override
   Widget build(BuildContext context) {
@@ -236,10 +215,7 @@ class UpcomingScheduleCard extends StatelessWidget {
                   ),
                 ),
               ),
-              TextButton(
-                onPressed: () {},
-                child: const Text('View All'),
-              ),
+              TextButton(onPressed: () {}, child: const Text('View All')),
               const CircleAvatar(
                 radius: 14,
                 backgroundColor: Color(0xFFEDE6FF),
@@ -262,10 +238,7 @@ class UpcomingScheduleCard extends StatelessWidget {
 class DashboardActionCards extends StatelessWidget {
   final List<DashboardActionCard> cards;
 
-  const DashboardActionCards({
-    super.key,
-    required this.cards,
-  });
+  const DashboardActionCards({super.key, required this.cards});
 
   @override
   Widget build(BuildContext context) {
@@ -277,10 +250,10 @@ class DashboardActionCards extends StatelessWidget {
             children: cards
                 .map(
                   (card) => Padding(
-                padding: const EdgeInsets.only(bottom: 16),
-                child: _ActionCard(card: card),
-              ),
-            )
+                    padding: const EdgeInsets.only(bottom: 16),
+                    child: _ActionCard(card: card),
+                  ),
+                )
                 .toList(),
           );
         }
@@ -328,12 +301,9 @@ class PageDots extends StatelessWidget {
 class DashboardBottomNav extends StatelessWidget {
   final VoidCallback? onProfileTap;
   final VoidCallback? onMessagesTap;
+  final VoidCallback? onReportsTap;
 
-  const DashboardBottomNav({
-    super.key,
-    this.onProfileTap,
-    this.onMessagesTap,
-  });
+  const DashboardBottomNav({super.key, this.onProfileTap, this.onMessagesTap, this.onReportsTap});
 
   @override
   Widget build(BuildContext context) {
@@ -368,7 +338,7 @@ class DashboardBottomNav extends StatelessWidget {
             badge: 2,
             onTap: onMessagesTap,
           ),
-          const _NavItem(icon: Icons.description_outlined, label: 'Reports'),
+           _NavItem(icon: Icons.description_outlined, label: 'Reports', onTap: onReportsTap,),
         ],
       ),
     );
@@ -459,10 +429,7 @@ class _NotificationButton extends StatelessWidget {
             shape: BoxShape.circle,
             border: Border.all(color: Colors.white.withValues(alpha: 0.18)),
           ),
-          child: const Icon(
-            Icons.notifications_rounded,
-            color: Colors.white,
-          ),
+          child: const Icon(Icons.notifications_rounded, color: Colors.white),
         ),
         Positioned(
           right: -2,
@@ -489,10 +456,7 @@ class _ProfileMeta extends StatelessWidget {
   final IconData icon;
   final String label;
 
-  const _ProfileMeta({
-    required this.icon,
-    required this.label,
-  });
+  const _ProfileMeta({required this.icon, required this.label});
 
   @override
   Widget build(BuildContext context) {
@@ -632,11 +596,7 @@ class _ScheduleTile extends StatelessWidget {
                   ],
                 ),
               ),
-              Container(
-                width: 2,
-                height: 54,
-                color: const Color(0xFFE6E8F5),
-              ),
+              Container(width: 2, height: 54, color: const Color(0xFFE6E8F5)),
             ],
           ),
           const SizedBox(width: 18),
@@ -904,10 +864,7 @@ class _HomeNavItem extends StatelessWidget {
           gradient: const LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [
-              DashboardColors.blue,
-              DashboardColors.purple,
-            ],
+            colors: [DashboardColors.blue, DashboardColors.purple],
           ),
           boxShadow: [
             BoxShadow(
@@ -917,11 +874,7 @@ class _HomeNavItem extends StatelessWidget {
             ),
           ],
         ),
-        child: const Icon(
-          Icons.home_rounded,
-          color: Colors.white,
-          size: 34,
-        ),
+        child: const Icon(Icons.home_rounded, color: Colors.white, size: 34),
       ),
     );
   }

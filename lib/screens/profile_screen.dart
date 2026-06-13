@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:school_management_system/screens/messages_screen.dart';
+import 'package:school_management_system/screens/reports_screen.dart';
 
 import '../models/profile_models.dart';
 import '../widgets/dashboard_components.dart';
@@ -153,9 +154,7 @@ class ProfileScreen extends StatelessWidget {
           ListView(
             padding: EdgeInsets.zero,
             children: [
-              ProfileHeader(
-                onBackTap: () => Navigator.pop(context),
-              ),
+              ProfileHeader(onBackTap: () => Navigator.pop(context)),
               Transform.translate(
                 offset: const Offset(0, -28),
                 child: Padding(
@@ -199,6 +198,14 @@ class ProfileScreen extends StatelessWidget {
                   context,
                   MaterialPageRoute(
                     builder: (context) => const MessagesScreen(),
+                  ),
+                );
+              },
+              onReportsTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const ReportsScreen(),
                   ),
                 );
               },
